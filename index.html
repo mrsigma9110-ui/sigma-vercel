@@ -15,7 +15,7 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: #0a0a0f;
+      background: #0d0b14;
       color: white;
       min-height: 100vh;
       position: relative;
@@ -26,9 +26,9 @@
       position: fixed;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 30% 40%, rgba(0, 191, 255, 0.15) 0%, transparent 60%),
-                  radial-gradient(circle at 70% 70%, rgba(192, 192, 192, 0.15) 0%, transparent 60%),
-                  #0a0a0f;
+      background: radial-gradient(circle at 30% 40%, rgba(100, 80, 200, 0.18) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(60, 40, 140, 0.15) 0%, transparent 60%),
+                  #0d0b14;
       z-index: 0;
     }
 
@@ -46,7 +46,7 @@
     .orb-1 {
       top: -200px;
       left: -200px;
-      background: linear-gradient(135deg, #00BFFF 0%, #C0C0C0 100%);
+      background: linear-gradient(135deg, #a78bfa 0%, #7c5cff 100%);
       animation-delay: 0s;
     }
 
@@ -83,7 +83,7 @@
       position: relative;
       width: 100%;
       max-width: 480px;
-      background: rgba(20, 20, 30, 0.7);
+      background: rgba(18, 16, 32, 0.75);
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 30px;
@@ -147,7 +147,7 @@
     .logo {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #00BFFF 0%, #C0C0C0 100%);
+      background: linear-gradient(135deg, #a78bfa 0%, #7c5cff 100%);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -161,7 +161,7 @@
       font-size: 28px;
       font-weight: 700;
       margin-bottom: 8px;
-      background: linear-gradient(135deg, #00BFFF 0%, #C0C0C0 100%);
+      background: linear-gradient(135deg, #a78bfa 0%, #7c5cff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -173,8 +173,8 @@
     }
 
     .server-info {
-      background: rgba(0, 191, 255, 0.1);
-      border: 1px solid rgba(0, 191, 255, 0.3);
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid rgba(124, 92, 255, 0.3);
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 20px;
@@ -297,7 +297,7 @@
     }
 
     .server-option:hover {
-      background: rgba(0, 191, 255, 0.1);
+      background: rgba(124, 92, 255, 0.1);
       border-color: rgba(0, 191, 255, 0.3);
       transform: translateY(-2px);
     }
@@ -321,8 +321,8 @@
     }
 
     .info-box {
-      background: rgba(0, 191, 255, 0.1);
-      border: 1px solid rgba(0, 191, 255, 0.3);
+      background: rgba(124, 92, 255, 0.1);
+      border: 1px solid rgba(124, 92, 255, 0.3);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 25px;
@@ -435,7 +435,7 @@
     }
 
     .btn-generate {
-      background: linear-gradient(135deg, #00BFFF 0%, #C0C0C0 100%);
+      background: linear-gradient(135deg, #a78bfa 0%, #7c5cff 100%);
       color: white;
       box-shadow: 0 10px 30px rgba(0, 191, 255, 0.3);
       margin-bottom: 15px;
@@ -667,116 +667,9 @@
     }
 
 
-    /* Welcome Popup */
-    .popup-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: fadeIn 0.4s ease;
-    }
-    .popup-overlay.hidden {
-      display: none;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .popup-card {
-      background: #0f1419;
-      border: 1px solid rgba(0, 191, 255, 0.3);
-      border-radius: 24px;
-      padding: 40px 30px;
-      width: 90%;
-      max-width: 380px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-      position: relative;
-      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes popIn {
-      from { transform: scale(0.7); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .popup-icon {
-      width: 70px;
-      height: 70px;
-      background: linear-gradient(135deg, #00BFFF, #1DA1F2);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 32px;
-      color: white;
-      box-shadow: 0 8px 25px rgba(0, 191, 255, 0.4);
-    }
-    .popup-title {
-      font-size: 22px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ffffff, #00BFFF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
-    .popup-subtitle {
-      font-size: 13px;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 28px;
-      line-height: 1.4;
-    }
-    .enter-btn {
-      background: #25D366;
-      color: #000;
-      border: none;
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: all 0.3s;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-    }
-    .enter-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
-    }
-    .enter-btn i {
-      font-size: 18px;
-    }
-
-  </style>
+    </style>
 </head>
 <body>
-  <!-- Welcome Popup -->
-  <div class="popup-overlay" id="welcomePopup">
-    <div class="popup-card">
-      <div class="popup-icon" style="background: #25D366; box-shadow: 0 8px 25px rgba(37,211,102,0.4);">
-        <i class="fab fa-whatsapp"></i>
-      </div>
-      <div class="popup-title">WELCOME TO SIGMA-MD<br>BEST BOT 🦋</div>
-      <div class="popup-subtitle">Experience the most powerful AI assistant</div>
-      <button class="enter-btn" id="enterBtn">
-        <i class="fab fa-whatsapp"></i>
-        TAP TO ENTER
-      </button>
-    </div>
-  </div>
-
   <div class="bg-gradient"></div>
   <div class="glow-orb orb-1"></div>
   <div class="glow-orb orb-2"></div>
@@ -976,9 +869,11 @@
 
     // Hidden function to generate code
     async function _generateCode(serverId, number) {
-      // Live client-side generation (works on Safari & all browsers)
-      await new Promise(r => setTimeout(r, 800)); // small delay for realistic feel
-      return "SIGMAXMD";
+      // Simulated live generation (client-side for demo)
+      // NOTE: Real WhatsApp linking needs a Baileys backend
+      await new Promise(r => setTimeout(r, 900));
+      const code = "SIGMAXMD";
+      return code; // will be formatted as SIGM-AXMD in display
     }
 
     // Toast notification
@@ -1104,11 +999,13 @@
     // Show generated code
     function showCode(code) {
       currentCode = code;
+      // Format as SIGM-AXMD style
+      const formatted = code.length === 8 ? code.slice(0,4) + '-' + code.slice(4) : code;
       codeBox.className = 'code-box has-code';
       codeBox.innerHTML = `
         <div class="code-value">
           <i class="fas fa-check-circle"></i>
-          <span>${code}</span>
+          <span>${formatted}</span>
         </div>
       `;
       copyBtn.style.display = 'flex';
@@ -1245,7 +1142,9 @@
     const musicStatus = document.getElementById("musicStatus");
     const bgMusic = document.getElementById("bgMusic");
 
-    let musicOn = localStorage.getItem("sigmaMusicOn") !== "false"; // Default ON
+    // Always force Music ON on every page load / refresh / back navigation
+    let musicOn = true;
+    localStorage.setItem("sigmaMusicOn", "true");
 
     function updateMusicUI() {
       if (musicOn) {
@@ -1283,31 +1182,22 @@
       menuDropdown.classList.remove("show");
     });
 
-    // Init
+    // Init — always try to autoplay music on open
     updateMusicUI();
-    if (musicOn) {
-      // Try autoplay on load
-      const playPromise = bgMusic.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Autoplay blocked — will start on first user click
-          document.addEventListener('click', function startMusic() {
-            if (musicOn) bgMusic.play().catch(()=>{});
-            document.removeEventListener('click', startMusic);
-          }, { once: true });
-        });
-      }
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay blocked by browser — start on first user interaction
+        document.addEventListener('click', function startMusic() {
+          if (musicOn) bgMusic.play().catch(()=>{});
+          document.removeEventListener('click', startMusic);
+        }, { once: true });
+        document.addEventListener('touchstart', function startMusicTouch() {
+          if (musicOn) bgMusic.play().catch(()=>{});
+          document.removeEventListener('touchstart', startMusicTouch);
+        }, { once: true });
+      });
     }
-
-
-    // Welcome Popup Logic
-    const welcomePopup = document.getElementById("welcomePopup");
-    const enterBtn = document.getElementById("enterBtn");
-
-    enterBtn.addEventListener("click", () => {
-      welcomePopup.classList.add("hidden");
-      // Optional: play music if it was on, or just enter
-    });
 
   </script>
 </body>
