@@ -494,6 +494,14 @@ html[data-theme="light"]{--wm:var(--wm-l)}
 /* 1024-1199px: the 490px form column leaves the hero narrow, so the wordmark was squeezed to ~145px; give the text a bit more room */
 @media(min-width:1024px) and (max-width:1199px){.emblem{width:150px;height:150px}.hero .in{padding-left:30px}}
 @media(prefers-reduced-motion:reduce){.in-title .apxwm{opacity:1}}
+
+/* SIGMA custom wallpaper: use supplied eagle image on every viewport */
+html,body{min-height:100%;background-color:#05060a!important}
+body{background-image:linear-gradient(rgba(2,4,10,.28),rgba(2,4,10,.38)),url("images/eagle-wallpaper.jpg")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+body::before,body::after{display:none!important}
+header .brand b,.brand b{filter:drop-shadow(0 2px 8px rgba(0,0,0,.95))!important}
+.panel,.hero .in,.srv{background-color:rgba(5,9,18,.58)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;border-color:rgba(120,160,255,.55)!important}
+.srv{background-image:linear-gradient(110deg,rgba(0,0,0,.54),rgba(5,15,30,.62))!important}
 </style>
 </head>
 <body>
@@ -963,7 +971,7 @@ btn.addEventListener('click',async e=>{
   const pretty=n=>String(n||'Track').replace(/\.[a-z0-9]{2,4}$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
   const fmt=t=>{if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 
-  songs=[{name:'Sound 1',url:'https://files.catbox.moe/rgf5tj.mp3'}];renderList();plToggle.hidden=false;
+  songs=[{name:'Indila - Tourner dans le vide (Sped Up + Reverb)',url:'/audio/indila-tourner-dans-le-vide.mp3'}];renderList();plToggle.hidden=false;
 
   /* ---- audio graph (volume goes through a gain node so it also works on iPhone) ---- */
   function setupAudio(){
