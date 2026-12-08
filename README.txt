@@ -1,12 +1,7 @@
 SIGMA MD - Vercel website
 
-1) Is folder ko GitHub repo mein push karo (ya Vercel CLI se `vercel --prod`).
-2) Vercel -> Add New Project -> repo chuno. Koi setting badalni nahi, vercel.json sab set kar deta hai.
-3) Deploy. External public bot server URL remove kar diya gaya hai. Website par servers offline rahenge:
-   [removed]
-
-Agar API URL badalna ho to Vercel -> Settings -> Environment Variables mein
-  SIGMA_API_URL = https://your-public-bot-server.example
-set karke redeploy karo.
-
-Bot server ki taraf: apne server ke CORS/ALLOWED_ORIGINS mein Vercel website ka exact domain allow hona chahiye.
+1) Is folder ko GitHub repo mein push karo (ya `vercel --prod`).
+2) Vercel -> Add New Project -> repo chuno. Koi setting badalni nahi.
+3) Bot host karne ke baad public/config.js mein SIGMA_API ka link daalo aur redeploy karo.
+   Link khali ho to servers 0 dikhte hain.
+4) Bot server ke CORS/ALLOWED_ORIGINS mein website ka exact domain allow hona chahiye.

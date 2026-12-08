@@ -572,6 +572,27 @@ html[data-theme="light"] .step b{background:rgba(255,255,255,.8);color:#101a38}
 @media(max-width:420px){#serverGrid{gap:10px!important}#serverGrid>.srv{height:82px!important;min-height:82px!important;padding:10px 9px 15px 10px!important;gap:8px!important}#serverGrid>.srv .ico{width:26px!important;height:26px!important}#serverGrid>.srv .nm{font-size:14px!important}#serverGrid>.srv .ld{font-size:12px!important;gap:5px}#serverGrid>.srv .sc-track{left:10px;right:10px}}
 @media(max-width:350px){#serverGrid>.srv .nm{font-size:13px!important}#serverGrid>.srv .ld{font-size:11px!important}#serverGrid>.srv .ico{display:none!important}}
 </style>
+<style id="apx-fix1">
+/* LIGHT MODE: light wallpaper + dark readable text (was dark butterfly + dark text = unreadable) */
+html[data-theme="light"]{background-color:#eef3ff!important;--mut:#3d4d73;--tx:#14203f}
+html[data-theme="light"] body::before{background:linear-gradient(rgba(240,245,255,.90),rgba(240,245,255,.86)),url("images/bg-butterfly.webp") center center/cover no-repeat #eef3ff!important}
+@media(min-width:768px){html[data-theme="light"] body::before{background:linear-gradient(rgba(240,245,255,.90),rgba(240,245,255,.86)),url("images/bg-butterfly.webp") center center/auto 100% no-repeat #eef3ff!important}}
+html[data-theme="light"] .panel,html[data-theme="light"] .hero .in{background:rgba(255,255,255,.90)!important;border-color:rgba(65,121,235,.38)!important}
+html[data-theme="light"] .hbtn,html[data-theme="light"] .pl-btn{background:rgba(255,255,255,.92)!important;color:#101a38}
+html[data-theme="light"] .code{background:rgba(255,255,255,.85)!important}
+html[data-theme="light"] .step,html[data-theme="light"] header small,html[data-theme="light"] .brand small{color:#101a38!important;text-shadow:none!important}
+html[data-theme="light"] .step b{background:#fff;border-color:rgba(65,121,235,.45)}
+html[data-theme="light"] .fl,html[data-theme="light"] .credit,html[data-theme="light"] footer{color:#1b2542;text-shadow:none}
+html[data-theme="light"] .eyebrow,html[data-theme="light"] .hero p{color:#1b2542}
+html[data-theme="light"] .step-sep{background:rgba(65,121,235,.4)}
+html[data-theme="light"] .brand b,html[data-theme="light"] header .brand b{filter:drop-shadow(0 1px 3px rgba(10,20,60,.55))!important}
+html[data-theme="light"] .st-tx b,html[data-theme="light"] .ph b,html[data-theme="light"] .panel h2,html[data-theme="light"] .panel label{color:#101a38}
+html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html[data-theme="light"] .panel p{color:#3d4d73}
+/* HERO: SIGMA MD wordmark a little bigger */
+.hero h1 .apxwm{width:clamp(190px,64vw,282px)}
+@media(min-width:768px){.hero h1 .apxwm{width:336px}}
+@media(min-width:1024px){.hero h1 .apxwm{width:450px}}
+</style>
 </head>
 <body>
 
@@ -636,12 +657,12 @@ html[data-theme="light"] .step b{background:rgba(255,255,255,.8);color:#101a38}
       <section class="panel rv" style="--i:3" id="serverPanel" aria-label="Select server">
         <button class="sel-trigger" id="srvTrigger" type="button" aria-expanded="false" aria-controls="srvDrop">
           <span class="st-ico"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"></rect><rect x="3" y="13.5" width="18" height="7" rx="2"></rect><path d="M7 7h.01M7 17h.01"></path></svg></span>
-          <span class="st-tx"><b id="srvName">Select a server</b><small id="srvMeta">Tap to load servers</small></span>
+          <span class="st-tx"><b id="srvName">No server</b><small id="srvMeta">0 servers</small></span>
           <i class="bars" id="srvBars" aria-hidden="true"><u></u><u></u><u></u><u></u></i>
-          <span class="live off" id="liveTag" aria-hidden="true">No servers</span>
+          <span class="live off" id="liveTag" aria-hidden="true">0 online</span>
           <svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
         </button>
-        <div class="drop" id="srvDrop"><div class="drop-in"><div class="grid" id="serverGrid" role="radiogroup" aria-label="Servers"><div class="empty">No servers available</div></div></div></div>
+        <div class="drop" id="srvDrop"><div class="drop-in"><div class="grid" id="serverGrid" role="radiogroup" aria-label="Servers"><div class="empty">0 servers available</div></div></div></div>
       </section>
 
       <section class="panel rv" style="--i:4;z-index:5" aria-labelledby="numT">
@@ -698,7 +719,7 @@ html[data-theme="light"] .step b{background:rgba(255,255,255,.8);color:#101a38}
 <div class="scrim" id="plScrim"></div>
 <aside class="drawer" id="player" aria-label="Music player" inert="">
   <div class="dr-top"><h2>Now playing</h2><button type="button" class="dr-x" id="plClose" aria-label="Close player"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-  <div class="pl-meta"><span class="apexm pl-art" aria-hidden="true"></span><div><b id="plName">SIGMA MD</b><small><span id="plCount">1/1</span> · <span id="plTime">0:00 / 0:00</span></small></div></div>
+  <div class="pl-meta"><span class="apexm pl-art" aria-hidden="true"></span><div><b id="plName">Tourner</b><small><span id="plCount">1/1</span> · <span id="plTime">0:00 / 0:00</span></small></div></div>
   <canvas id="plBars" aria-hidden="true"></canvas>
   <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Seek">
   <div class="pl-ctrl">
@@ -765,12 +786,8 @@ about.addEventListener('click',e=>{if(e.target===about)about.close()});
 
 /* ---- servers ---- */
 const SERVER_TOTAL=20;
-const makeServers=(list)=>{
-  const a=(list||[]).slice(0,SERVER_TOTAL).map(x=>({...x,healthy:true,active:true}));
-  while(a.length<SERVER_TOTAL)a.push({id:'srv-'+(a.length+1),count:0,healthy:true,active:true});
-  return a;
-};
-let servers=makeServers([]),selectedServerId=null,currentCode=null,autoPicked=false;
+const makeServers=(list)=>(Array.isArray(list)?list:[]).filter(x=>x&&x.id!==undefined&&x.id!==null).map(x=>({...x,healthy:x.healthy!==false,active:x.active!==false}));
+let servers=[],selectedServerId=null,currentCode=null,autoPicked=false;
 const isOn=s=>s.healthy!==false&&s.active!==false;
 const numericCount=v=>{
   if(typeof v==='number') return Number.isFinite(v)?v:0;
@@ -785,15 +802,15 @@ const lim=s=>20;
 const ratio=s=>Math.max(0,Math.min(1,cnt(s)/lim(s)));
 
 function updateLive(){
-  const on=Math.min(20,servers.filter(isOn).length);
-  if(!servers.length){liveTag.className='live off';liveTag.textContent='No servers';return}
+  const on=servers.filter(isOn).length;
+  if(!servers.length){liveTag.className='live off';liveTag.textContent='0 online';return}
   liveTag.className='live'+(on?'':' off');
   liveTag.textContent=on?(on+' online'):'All offline';
 }
 function updateTrigger(){
   const s=servers.find(x=>x.id===selectedServerId);
   const trig=$('srvTrigger'),bars=$('srvBars');
-  if(!s){trig.classList.remove('picked');$('srvName').textContent='Select a server';$('srvMeta').textContent=servers.length?'Tap to choose':'Tap to load servers';bars.className='bars';return}
+  if(!s){trig.classList.remove('picked');$('srvName').textContent=servers.length?'Select a server':'No server';$('srvMeta').textContent=servers.length?'Tap to choose':'0 servers';bars.className='bars';return}
   const on=isOn(s),free=1-ratio(s),n=on?Math.max(1,Math.min(4,Math.ceil(free*4))):0;
   trig.classList.add('picked');$('srvName').textContent='Server '+String(servers.indexOf(s)+1).padStart(2,'0');
   $('srvMeta').textContent=(on?cnt(s)+'/'+lim(s)+' · online':'offline');bars.className='bars b'+n;
@@ -811,7 +828,7 @@ function updateSteps(){
   st2.classList.toggle('done',!!phoneInput.value.trim());
 }
 function renderServers(){
-  if(!servers.length){serverGrid.innerHTML='<div class="empty">No servers available</div>';updateLive();updateTrigger();updateSteps();return}
+  if(!servers.length){serverGrid.innerHTML='<div class="empty">0 servers available</div>';updateLive();updateTrigger();updateSteps();return}
   serverGrid.innerHTML='';
   servers.forEach((s,i)=>{
     const on=isOn(s),sel=selectedServerId===s.id;
@@ -1050,15 +1067,21 @@ btn.addEventListener('click',async e=>{
   const pretty=n=>String(n||'Track').replace(/\.[a-z0-9]{2,4}$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
   const fmt=t=>{if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 
-  songs=[{name:'Indila - Tourner dans le vide (Sped Up + Reverb)',url:'/audio/indila-tourner-dans-le-vide.mp3'}];renderList();plToggle.hidden=false;
+  songs=[{name:'Tourner',url:'/audio/indila-tourner-dans-le-vide.mp3'}];renderList();plToggle.hidden=false;
 
   /* ---- audio graph (volume goes through a gain node so it also works on iPhone) ---- */
+  let gestured=false; /* true once the visitor touched/clicked the page (browsers then allow sound) */
   function setupAudio(){
     if(ac)return;
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC){applyVol();return}
     try{
-      ac=new AC();const src=ac.createMediaElementSource(aud);
+      ac=new AC();
+      if(ac.state!=='running'){
+        if(gestured){try{ac.resume()}catch(_){}}
+        else{try{ac.close()}catch(_){}ac=null;applyVol();return} /* locked: let the plain <audio> play, hook the graph after the first tap */
+      }
+      const src=ac.createMediaElementSource(aud);
       gain=ac.createGain();an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;
       fq=new Uint8Array(an.frequencyBinCount);
       src.connect(gain);gain.connect(an);an.connect(ac.destination);aud.volume=1;
@@ -1080,8 +1103,10 @@ btn.addEventListener('click',async e=>{
     if(play)playAud();
   }
   async function playAud(){
-    try{if(ac&&ac.state==='suspended')await ac.resume();await aud.play()}
-    catch(_){setPlaying(false)}
+    try{
+      if(ac&&ac.state==='suspended'){await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,700))])} /* resume() never settles without a gesture, so don't wait forever */
+      await aud.play();
+    }catch(_){setPlaying(false)}
   }
   function togglePlay(){
     if(!songs.length)return;
@@ -1146,20 +1171,29 @@ btn.addEventListener('click',async e=>{
 
   /* ---- autoplay: starts when the site opens; visitor can pause; resumes when the tab/app comes back ---- */
   function wantPlay(){return songs.length&&!userPaused}
-  function isLive(){return !aud.paused&&(!ac||ac.state==='running')}
+  const canGraph=!!(window.AudioContext||window.webkitAudioContext);
+  function isLive(){return !aud.paused&&!aud.muted&&(canGraph?(!!ac&&ac.state==='running'):true)}
+  ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{gestured=true},{passive:true,capture:true}));
   async function autoStart(){
     if(!wantPlay()||isLive())return;
-    setupAudio();
+    if(!gestured&&!aud.paused&&aud.muted){armUnlock();return} /* already running silently, waiting for the first tap */
     if(!aud.src)loadTrack(idx,false);
+    aud.muted=false;
+    setupAudio();
     await playAud();
-    /* browser allowed the element but audio context is still locked -> wait for first touch/click */
-    if(ac&&ac.state!=='running'){aud.pause();armUnlock()}
-    else if(aud.paused)armUnlock();
+    if(aud.paused&&wantPlay()){
+      /* browser blocked sound without a tap: start silently (always allowed) so the song is already running, unmute on first tap */
+      try{aud.muted=true;await aud.play()}catch(_){aud.muted=false}
+    }
+    if(!isLive())armUnlock();
   }
   const UNLOCK=['pointerdown','touchstart','touchend','click','keydown','wheel'];
   let armed=false;
-  function onUnlock(){
+  function onUnlock(e){
     if(!wantPlay()){return}
+    if(e&&e.type!=='touchstart')gestured=true; /* touchstart alone does not unlock audio, touchend/click does */
+    if(!gestured)return;
+    aud.muted=false;
     setupAudio();
     if(!aud.src)loadTrack(idx,false);
     playAud().then(()=>{if(isLive())disarmUnlock()});
@@ -1167,6 +1201,7 @@ btn.addEventListener('click',async e=>{
   function armUnlock(){if(armed)return;armed=true;UNLOCK.forEach(e=>addEventListener(e,onUnlock,{passive:true,capture:true}))}
   function disarmUnlock(){if(!armed)return;armed=false;UNLOCK.forEach(e=>removeEventListener(e,onUnlock,{capture:true}))}
   aud.addEventListener('play',()=>{if(isLive())disarmUnlock()});
+  aud.addEventListener('volumechange',()=>{if(isLive())disarmUnlock()});
   /* tab/app hidden then shown again, or restored from back/forward cache */
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoStart()});
   addEventListener('pageshow',()=>autoStart());
