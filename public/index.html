@@ -595,6 +595,7 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
 </style>
 </head>
 <body>
+<audio id="aud" src="/audio/indila-tourner-dans-le-vide.mp3" preload="auto" crossorigin="anonymous" playsinline></audio>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -715,7 +716,6 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
   </div>
 </dialog>
 
-<audio id="aud" preload="auto" playsinline></audio>
 <div class="scrim" id="plScrim"></div>
 <aside class="drawer" id="player" aria-label="Music player" inert="">
   <div class="dr-top"><h2>Now playing</h2><button type="button" class="dr-x" id="plClose" aria-label="Close player"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
@@ -740,7 +740,8 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
 <script>
 const root=document.documentElement;
 /* API base: empty = same server (the bot hosts the page). On Vercel, config.js sets it to the public SIGMA bot server URL. */
-const API_BASE=String(window.SIGMA_API||'').replace(/\/+$/,'');
+const API_BASE=(()=>{let u=String(window.SIGMA_API||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;return u.replace(/\/+$/,'').replace(/\/api$/i,'')})(); /* accepts link with/without https://, trailing / or /api */
+let srvError='';
 axios.defaults.baseURL=API_BASE;
 axios.defaults.timeout=80000;
 const $=id=>document.getElementById(id);
@@ -828,7 +829,7 @@ function updateSteps(){
   st2.classList.toggle('done',!!phoneInput.value.trim());
 }
 function renderServers(){
-  if(!servers.length){serverGrid.innerHTML='<div class="empty">0 servers available</div>';updateLive();updateTrigger();updateSteps();return}
+  if(!servers.length){serverGrid.innerHTML='<div class="empty">'+esc(srvError||'0 servers available')+'</div>';updateLive();updateTrigger();updateSteps();return}
   serverGrid.innerHTML='';
   servers.forEach((s,i)=>{
     const on=isOn(s),sel=selectedServerId===s.id;
@@ -857,11 +858,11 @@ function autoPick(){
   if(best){selectedServerId=best.id;autoPicked=true}
 }
 async function loadServers(manual){
-  let list=[];
+  let list=[];srvError='';
   try{list=(await axios.get('/api/servers?live=true')).data.servers||[]}
   catch(_){
     try{list=(await axios.get('/api/servers')).data.servers||[]}
-    catch(__){list=[]}
+    catch(__){list=[];srvError=API_BASE?(/^http:/i.test(API_BASE)&&location.protocol==='https:'?'Bot link must be https://':'Bot server not reachable'):'Bot link not set (config.js)'}
   }
   servers=makeServers(list);
   if(selectedServerId&&!servers.some(s=>s.id===selectedServerId))selectedServerId=null;
@@ -1097,7 +1098,9 @@ btn.addEventListener('click',async e=>{
   }
   function loadTrack(i,play){
     idx=(i+songs.length)%songs.length;
-    aud.src=songs[idx].url;
+    /* song is already loading since page start (src is in the HTML) - don't re-set the same src or it restarts the download */
+    const u=new URL(songs[idx].url,location.href).href;
+    if(aud.src!==u)aud.src=u;else if(aud.readyState>0&&play)aud.currentTime=0;
     $('plName').textContent=pretty(songs[idx].name);$('plCount').textContent=(idx+1)+'/'+songs.length;markActive();
     $('plTime').textContent='0:00 / 0:00';$('plSeek').value=0;$('plSeek').style.setProperty('--p','0%');
     if(play)playAud();
