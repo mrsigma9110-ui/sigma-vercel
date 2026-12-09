@@ -28,7 +28,7 @@
   --grad:linear-gradient(135deg,#42c9ff 0%,#526dff 48%,#9b55ff 100%);
   --ok:#22e0c3;--bad:#ff668d;
   --cut:14px;
-  --mark:url("images/logo.svg?v=4");
+  --mark:url("images/logo.webp?v=5");
 }
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 html[data-theme="dark"]{
@@ -427,7 +427,7 @@ html[data-theme="light"] .nova img{filter:brightness(0) drop-shadow(0 0 6px var(
 @media(max-width:420px){.grid{gap:6px}.srv{min-height:70px;gap:5px;padding:9px 6px;border-radius:14px}.srv .ico{width:24px;height:27px;padding:4px}.srv .nm{font-size:10px}.srv .ld{font-size:10px}.srv .rd{top:5px;right:5px;width:14px;height:14px}}
 @media(max-width:360px){.srv .nm{font-size:9px}.srv .ld{font-size:9px}.srv .ico{width:21px}}
 /* Cool blue / violet visual theme and compact server tiles matching the supplied reference. */
-:root{--mark:url("images/logo.svg?v=4")}
+:root{--mark:url("images/logo.webp?v=5")}
 body::before{background-color:#05091b;background-image:linear-gradient(135deg,rgba(5,12,35,.42),rgba(10,12,44,.25)),url("images/bg-mobile.webp");}
 @media(min-width:768px){body::before{background-image:linear-gradient(135deg,rgba(5,12,35,.42),rgba(10,12,44,.25)),url("images/bg-desktop.webp")}}
 .cham{background:linear-gradient(135deg,#438cff,rgba(146,92,255,.48) 48%,#12d9ee)}
@@ -476,7 +476,7 @@ body::before{background-color:#05091b;background-image:linear-gradient(135deg,rg
 
 </style>
 <style id="apx-wm">
-:root{--wm-d:url("images/logo.svg?v=4");--wm-l:url("images/logo.svg?v=4");--wm:var(--wm-d)}
+:root{--wm-d:url("images/logo.webp?v=5");--wm-l:url("images/logo.webp?v=5");--wm:var(--wm-d)}
 html[data-theme="light"]{--wm:var(--wm-l)}
 .apxwm{display:block;aspect-ratio:664/270;width:150px;max-width:100%;background:var(--wm) center/contain no-repeat}
 .apxb{display:block;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:inherit!important;animation:none!important}
@@ -594,82 +594,30 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
 @media(min-width:768px){.hero h1 .apxwm{width:336px}}
 @media(min-width:1024px){.hero h1 .apxwm{width:450px}}
 
-/* ===== VIP tap-to-enter gate ===== */
-#vipGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;overflow:hidden;
-  background:radial-gradient(75% 55% at 50% 28%,rgba(67,140,255,.28),transparent 70%),radial-gradient(60% 40% at 80% 90%,rgba(146,92,255,.22),transparent 70%),rgba(3,6,18,.58);
-  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
-  transition:opacity .7s ease,visibility .7s ease,transform .7s ease}
-#vipGate.out{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
-#vipGate .pt{position:absolute;width:3px;height:3px;border-radius:50%;background:#9cc4ff;box-shadow:0 0 10px 2px rgba(120,170,255,.8);opacity:0;animation:ptUp linear infinite}
-@keyframes ptUp{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh);opacity:0}}
-#vipGate .vcard{position:relative;width:100%;max-width:400px;padding:2px;--c:22px;
-  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
-  background:conic-gradient(from var(--a),#12d9ee,#438cff,#925cff,#438cff,#12d9ee);animation:spin2 5s linear infinite,vIn .9s cubic-bezier(.2,.8,.2,1) both;
-  filter:drop-shadow(0 0 28px rgba(67,140,255,.45))}
-@keyframes spin2{to{--a:360deg}}
-@keyframes vIn{from{opacity:0;transform:translateY(26px) scale(.93)}to{opacity:1;transform:none}}
-#vipGate .vin{position:relative;text-align:center;padding:26px 22px 24px;overflow:hidden;
-  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
-  background:linear-gradient(155deg,rgba(24,40,98,.94),rgba(9,13,38,.96) 55%,rgba(40,26,92,.92))}
-#vipGate .vin::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;transform:skewX(-20deg);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 4.5s ease-in-out 1s infinite}
-@keyframes shine{0%{left:-80%}45%,100%{left:140%}}
-#vipGate .eb{font:600 11px var(--f-body);letter-spacing:4px;color:#9fb6ea;text-transform:uppercase}
-#vipGate .eb s{text-decoration:none;color:#438cff;margin:0 6px}
-
-#vipGate h2{font:900 clamp(30px,10vw,40px) var(--f-display);letter-spacing:7px;margin:2px 0 4px;text-indent:7px;
-  background:linear-gradient(90deg,#f7faff 0%,#12d9ee 40%,#438cff 70%,#925cff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gx 4s linear infinite}
-@keyframes gx{to{background-position:200% 0}}
-#vipGate .sub{font:600 12px var(--f-body);letter-spacing:3.5px;color:#c4d3f5;text-transform:uppercase}
-#vipGate .vbadge{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font:700 11px var(--f-mono);letter-spacing:3px;color:#ffe9a8;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,214,120,.55);background:linear-gradient(135deg,rgba(255,200,80,.18),rgba(255,160,40,.08));box-shadow:0 0 18px rgba(255,190,70,.25)}
-#vipGate .vbadge svg{width:14px;height:14px;fill:#ffd36b}
-#vipGate .bar{width:90px;height:4px;border-radius:4px;margin:16px auto 20px;background:linear-gradient(90deg,#12d9ee,#438cff,#925cff)}
-#vipGate .vbtn{position:relative;width:100%;border:0;cursor:pointer;padding:17px 18px;color:#fff;font:800 15px var(--f-display);letter-spacing:3px;text-transform:uppercase;
-  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
-  background:linear-gradient(135deg,#2f6bff,#6a4bff 60%,#925cff);animation:vPulse 2s ease-in-out infinite;display:flex;align-items:center;justify-content:center;gap:10px}
+/* ===== simple tap-to-enter gate (website visible behind, blurred) ===== */
+#vipGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(3,6,18,.38);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  transition:opacity .5s ease,visibility .5s ease}
+#vipGate.out{opacity:0;visibility:hidden;pointer-events:none}
+#vipGate .vcard{width:100%;max-width:340px;text-align:center;padding:26px 22px 22px;border-radius:22px;
+  background:rgba(8,14,38,.82);border:1px solid rgba(120,170,255,.35);box-shadow:0 18px 60px rgba(0,0,0,.6);animation:vIn .6s ease both}
+@keyframes vIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#vipGate .vlogo{display:block;width:min(240px,86%);aspect-ratio:664/270;margin:0 auto 6px;background:url("images/logo.webp?v=5") center/contain no-repeat}
+#vipGate p{color:#b9c8ee;font-size:14px;margin:0 0 18px}
+#vipGate .vbtn{width:100%;border:0;cursor:pointer;padding:15px 18px;border-radius:14px;color:#fff;font:800 14px var(--f-display);letter-spacing:3px;text-transform:uppercase;
+  background:linear-gradient(135deg,#2f6bff,#925cff);box-shadow:0 6px 22px rgba(67,110,255,.5);display:flex;align-items:center;justify-content:center;gap:10px}
 #vipGate .vbtn:active{transform:scale(.97)}
-#vipGate .vbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes vPulse{0%,100%{filter:brightness(1) drop-shadow(0 0 8px rgba(100,130,255,.6))}50%{filter:brightness(1.22) drop-shadow(0 0 18px rgba(130,150,255,.95))}}
-#vipGate small{display:block;margin-top:14px;color:#7f93c4;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-
-#vipGate .vemb{position:relative;width:min(250px,100%);aspect-ratio:1;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;border-radius:50%;
-  background:radial-gradient(circle,rgba(10,18,52,.92) 0%,rgba(8,14,40,.75) 62%,rgba(8,14,40,0) 72%);box-shadow:0 0 50px rgba(255,200,70,.18),0 0 90px rgba(67,140,255,.25)}
-#vipGate .vr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#vipGate .vr1{animation:vspin 6s linear infinite;filter:drop-shadow(0 0 8px rgba(255,200,70,.85))}
-#vipGate .vr2{animation:vspin 22s linear infinite reverse}
-#vipGate .vr3{animation:vspin 14s linear infinite;filter:drop-shadow(0 0 5px rgba(255,200,70,.6))}
-@keyframes vspin{to{transform:rotate(360deg)}}
-#vipGate .vlogo{position:relative;display:block;width:86%;aspect-ratio:664/270;background:url("images/logo.svg?v=4") center/contain no-repeat;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.9)) drop-shadow(0 0 14px rgba(120,170,255,.6));animation:vfloat 4s ease-in-out infinite}
-@keyframes vfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){#vipGate .vr,#vipGate .vlogo{animation:none}}
+#vipGate .vbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html.gate-lock,html.gate-lock body{overflow:hidden}
 </style>
 </head>
 <body>
 <div id="vipGate" role="dialog" aria-modal="true" aria-label="Enter SIGMA MD">
-  <i class="pt" style="left:8%;bottom:-10px;animation-duration:7s;animation-delay:0s"></i><i class="pt" style="left:22%;bottom:-10px;animation-duration:9s;animation-delay:2s"></i><i class="pt" style="left:35%;bottom:-10px;animation-duration:6s;animation-delay:4s"></i><i class="pt" style="left:52%;bottom:-10px;animation-duration:8s;animation-delay:1s"></i><i class="pt" style="left:66%;bottom:-10px;animation-duration:10s;animation-delay:3s"></i><i class="pt" style="left:78%;bottom:-10px;animation-duration:7s;animation-delay:5s"></i><i class="pt" style="left:90%;bottom:-10px;animation-duration:9s;animation-delay:0.5s"></i><i class="pt" style="left:45%;bottom:-10px;animation-duration:11s;animation-delay:6s"></i>
-  <div class="vcard"><div class="vin">
-    <div class="eb">Secure<s>•</s>Fast<s>•</s>Reliable</div>
-    <div class="vemb" aria-label="SIGMA MD">
-      <svg class="vr vr1" viewBox="0 0 240 240" aria-hidden="true"><defs>
-        <linearGradient id="vgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#ffc83d"/><stop offset=".7" stop-color="#b9780b"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>
-        <circle cx="120" cy="120" r="114" fill="none" stroke="url(#vgold)" stroke-width="3.2" stroke-dasharray="520 196" stroke-linecap="round"/>
-        <circle cx="120" cy="6" r="4.5" fill="#fff2b0"/></svg>
-      <svg class="vr vr2" viewBox="0 0 240 240" aria-hidden="true">
-        <circle cx="120" cy="120" r="104" fill="none" stroke="#8fb4ff" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" opacity=".85"/></svg>
-      <svg class="vr vr3" viewBox="0 0 240 240" aria-hidden="true">
-        <circle cx="120" cy="120" r="94" fill="none" stroke="url(#vgold)" stroke-width="1.4" stroke-dasharray="90 40 20 40" opacity=".9"/>
-        <path d="M120 22l5 9h-10zM218 120l-9 5v-10zM120 218l-5-9h10zM22 120l9-5v10z" fill="#ffd45e"/></svg>
-      <span class="vlogo" role="img" aria-label="SIGMA MD"></span>
-    </div>
-    <h2>SIGMA MD</h2>
-    <div class="sub">WhatsApp Pairing Tool</div>
-    <span class="vbadge"><svg viewBox="0 0 24 24"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/></svg>VIP ACCESS</span>
-    <div class="bar"></div>
+  <div class="vcard">
+    <span class="vlogo" role="img" aria-label="SIGMA MD"></span>
+    <p>Tap to open the website with music</p>
     <button class="vbtn" id="vipBtn" type="button"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Tap to Enter</button>
-    <small>Tap to open the website with music</small>
-  </div></div>
+  </div>
 </div>
 <audio id="aud" src="/audio/indila-tourner-dans-le-vide.mp3" preload="auto" crossorigin="anonymous" playsinline></audio>
 
