@@ -603,14 +603,14 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
 @keyframes vIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #vipGate .vlogo{display:block;width:min(240px,86%);aspect-ratio:664/270;margin:0 auto 6px;background:url("images/logo.webp?v=5") center/contain no-repeat}
 #vipGate p{text-shadow:0 1px 8px rgba(0,0,0,.7);color:#c9d6f5;font-size:14px;margin:0 0 18px}
-#vipGate .vbtn{position:relative;width:100%;height:64px;border:0;background:none;cursor:pointer;color:#fff;font:900 14px var(--f-display);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 10px rgba(80,140,255,.9),0 1px 4px rgba(0,0,0,.6);
+#vipGate .vbtn{position:relative;width:100%;height:124px;border:0;background:none;cursor:pointer;color:#fff;font:900 14px var(--f-display);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 10px rgba(80,140,255,.9),0 1px 4px rgba(0,0,0,.6);
   display:flex;align-items:center;justify-content:center;gap:10px;-webkit-tap-highlight-color:transparent;animation:vGlow 2.6s ease-in-out infinite}
 #vipGate .vbtn i{position:absolute;pointer-events:none}
-#vipGate .vbtn .vc{left:10%;right:10%;top:22%;bottom:22%;border-radius:50%;
+#vipGate .vbtn .vc{left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
   background:linear-gradient(90deg,rgba(47,107,255,.15),rgba(67,140,255,.85) 30%,rgba(110,170,255,.95) 50%,rgba(67,140,255,.85) 70%,rgba(47,107,255,.15));
   filter:blur(11px)}
-#vipGate .vbtn span,#vipGate .vbtn svg{position:relative;z-index:2}
-#vipGate .vbtn .vring{width:34px;height:34px;flex:none;overflow:visible;stroke-width:0;filter:drop-shadow(0 0 5px rgba(90,160,255,.9))}
+#vipGate .vbtn span{position:relative;z-index:3}
+#vipGate .vbtn .vring{position:absolute!important;left:50%;top:50%;width:122px;height:122px;margin:-61px 0 0 -61px;overflow:visible;z-index:1!important;stroke-width:0;filter:drop-shadow(0 0 5px rgba(90,160,255,.9))}
 #vipGate .vbtn .vring g{transform-origin:100px 100px}
 #vipGate .vbtn .vring .vr1{animation:vspin 2.4s linear infinite}
 #vipGate .vbtn .vring .vr2{animation:vspin 9s linear infinite reverse}
@@ -1215,8 +1215,9 @@ btn.addEventListener('click',async e=>{
   const canGraph=!!(window.AudioContext||window.webkitAudioContext);
   function isLive(){return !aud.paused&&!aud.muted&&(canGraph?(!!ac&&ac.state==='running'):true)}
   ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{gestured=true},{passive:true,capture:true}));
+  const gateUp=()=>{const g=document.getElementById('vipGate');return !!g&&!g.classList.contains('out')}; /* music stays off until ENTER is pressed */
   async function autoStart(){
-    if(!wantPlay()||isLive())return;
+    if(gateUp()||!wantPlay()||isLive())return;
     if(!gestured&&!aud.paused&&aud.muted){armUnlock();return} /* already running silently, waiting for the first tap */
     if(!aud.src)loadTrack(idx,false);
     aud.muted=false;
@@ -1231,7 +1232,7 @@ btn.addEventListener('click',async e=>{
   const UNLOCK=['pointerdown','touchstart','touchend','click','keydown','wheel'];
   let armed=false;
   function onUnlock(e){
-    if(!wantPlay()){return}
+    if(gateUp()||!wantPlay()){return}
     if(e&&e.type!=='touchstart')gestured=true; /* touchstart alone does not unlock audio, touchend/click does */
     if(!gestured)return;
     aud.muted=false;
