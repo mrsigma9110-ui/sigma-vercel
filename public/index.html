@@ -596,18 +596,28 @@ html[data-theme="light"] .st-tx small,html[data-theme="light"] .panel small,html
 
 /* ===== simple tap-to-enter gate (website visible behind, blurred) ===== */
 #vipGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;
-  background:rgba(3,6,18,.38);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  background:transparent;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
   transition:opacity .5s ease,visibility .5s ease}
 #vipGate.out{opacity:0;visibility:hidden;pointer-events:none}
-#vipGate .vcard{width:100%;max-width:340px;text-align:center;padding:26px 22px 22px;border-radius:22px;
-  background:rgba(8,14,38,.82);border:1px solid rgba(120,170,255,.35);box-shadow:0 18px 60px rgba(0,0,0,.6);animation:vIn .6s ease both}
+#vipGate .vcard{width:100%;max-width:340px;text-align:center;padding:0;background:none;border:0;box-shadow:none;animation:vIn .6s ease both}
 @keyframes vIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #vipGate .vlogo{display:block;width:min(240px,86%);aspect-ratio:664/270;margin:0 auto 6px;background:url("images/logo.webp?v=5") center/contain no-repeat}
-#vipGate p{color:#b9c8ee;font-size:14px;margin:0 0 18px}
-#vipGate .vbtn{width:100%;border:0;cursor:pointer;padding:15px 18px;border-radius:14px;color:#fff;font:800 14px var(--f-display);letter-spacing:3px;text-transform:uppercase;
-  background:linear-gradient(135deg,#2f6bff,#925cff);box-shadow:0 6px 22px rgba(67,110,255,.5);display:flex;align-items:center;justify-content:center;gap:10px}
+#vipGate p{text-shadow:0 1px 8px rgba(0,0,0,.7);color:#c9d6f5;font-size:14px;margin:0 0 18px}
+#vipGate .vbtn{position:relative;width:100%;height:64px;border:0;background:none;cursor:pointer;color:#fff;font:900 14px var(--f-display);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 10px rgba(80,140,255,.9),0 1px 4px rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;gap:10px;-webkit-tap-highlight-color:transparent;animation:vGlow 2.6s ease-in-out infinite}
+#vipGate .vbtn i{position:absolute;pointer-events:none}
+#vipGate .vbtn .vc{left:10%;right:10%;top:22%;bottom:22%;border-radius:50%;
+  background:linear-gradient(90deg,rgba(47,107,255,.15),rgba(67,140,255,.85) 30%,rgba(110,170,255,.95) 50%,rgba(67,140,255,.85) 70%,rgba(47,107,255,.15));
+  filter:blur(11px)}
+#vipGate .vbtn span,#vipGate .vbtn svg{position:relative;z-index:2}
+#vipGate .vbtn .vring{width:34px;height:34px;flex:none;overflow:visible;stroke-width:0;filter:drop-shadow(0 0 5px rgba(90,160,255,.9))}
+#vipGate .vbtn .vring g{transform-origin:100px 100px}
+#vipGate .vbtn .vring .vr1{animation:vspin 2.4s linear infinite}
+#vipGate .vbtn .vring .vr2{animation:vspin 9s linear infinite reverse}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@keyframes vGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
 #vipGate .vbtn:active{transform:scale(.97)}
-#vipGate .vbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){#vipGate .vbtn{animation:none}}
 html.gate-lock,html.gate-lock body{overflow:hidden}
 </style>
 </head>
@@ -616,7 +626,11 @@ html.gate-lock,html.gate-lock body{overflow:hidden}
   <div class="vcard">
     <span class="vlogo" role="img" aria-label="SIGMA MD"></span>
     <p>Tap to open the website with music</p>
-    <button class="vbtn" id="vipBtn" type="button"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Tap to Enter</button>
+    <button class="vbtn" id="vipBtn" type="button"><i class="vc"></i>
+      <svg class="vring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12d9ee"/><stop offset=".5" stop-color="#438cff"/><stop offset="1" stop-color="#925cff"/></linearGradient></defs>
+        <g class="vr2"><circle cx="100" cy="100" r="94" fill="none" stroke="#12d9ee" stroke-width="5" stroke-dasharray="3 14" opacity=".75"/></g>
+        <g class="vr1"><circle cx="100" cy="100" r="78" fill="none" stroke="url(#vrg)" stroke-width="13" stroke-dasharray="190 60 40 200" stroke-linecap="round"/><circle cx="100" cy="22" r="13" fill="#fff"/></g></svg>
+      <span>Enter</span></button>
   </div>
 </div>
 <audio id="aud" src="/audio/indila-tourner-dans-le-vide.mp3" preload="auto" crossorigin="anonymous" playsinline></audio>
